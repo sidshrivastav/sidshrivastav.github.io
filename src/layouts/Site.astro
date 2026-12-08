@@ -1,0 +1,83 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const name = 'Siddhant Shrivastav';
+const { title, description = 'Personal writing and technical notes by Siddhant Shrivastav.' } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · ${name}` : name}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{name}</a>
+      <nav aria-label="Main navigation">
+        <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
+        <a href="/blog/" aria-current={currentPath === '/blog/' ? 'page' : undefined}>Blog</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    background: #f8f6ef;
+    color: #252b25;
+    font-family: system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  body { margin: 0 auto; max-width: 48rem; padding: 0 1.25rem; }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid #d0d4c8;
+  }
+
+  nav { display: flex; gap: 1.25rem; }
+  a { color: #285641; text-underline-offset: 0.2em; }
+  a:hover { color: #173927; }
+  a[aria-current="page"], .brand { font-weight: 700; }
+  .brand { color: inherit; text-decoration: none; }
+
+  main { padding: clamp(2rem, 8vw, 5rem) 0 4rem; }
+  h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -0.035em; margin: 0.25em 0; }
+  h2 { font-size: 1.65rem; }
+  main p { max-width: 65ch; }
+  .lead { font-size: 1.15rem; }
+
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .sections section { border-top: 1px solid #aeb8a9; }
+  .sections h2 { margin-bottom: 0.5rem; }
+  .sections p { margin-top: 0; }
+  .posts { list-style: none; padding: 0; }
+  .posts li { border-top: 1px solid #d0d4c8; margin-top: 1.25rem; }
+  .posts h2 { margin-bottom: 0.4rem; }
+  time { color: #535e54; font-size: 0.9rem; }
+  pre { overflow-x: auto; padding: 1rem; }
+  img { max-width: 100%; height: auto; }
+</style>

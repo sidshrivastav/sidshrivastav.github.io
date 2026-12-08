@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import { categories } from '../blog';
+---
+<Site>
+  <h1>Siddhant Shrivastav</h1>
+  <p class="lead">Personal writing and technical notes.</p>
+  <div class="sections">
+    {Object.entries(categories).map(([category, { title, description }]) => (
+      <section>
+        <h2><a href={`/blog/${category}/`}>{title} blog</a></h2>
+        <p>{description}</p>
+      </section>
+    ))}
+  </div>
+</Site>

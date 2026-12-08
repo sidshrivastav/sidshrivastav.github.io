@@ -1,0 +1,7 @@
+# Repository guide
+
+- This is a static Astro site for the GitHub Pages user site at `https://sidshrivastav.github.io/`. Keep the deployment at the site root and keep routes buildable without a server adapter.
+- Use npm and keep `package-lock.json` in sync with dependency changes. Run `npm ci` to install dependencies, `npx astro dev` to work locally, and `npm run build` to verify changes.
+- Routes live in `src/pages/` and share the layout in `src/layouts/Site.astro`. Use trailing slashes on internal page links.
+- Add personal posts to `src/content/posts/personal/` and technical posts to `src/content/posts/technical/`. Use a URL-friendly Markdown filename and include `title`, `description`, and `pubDate` (YYYY-MM-DD) in the frontmatter. The filename determines the post URL.
+- The Pages workflow builds and deploys on pushes to `main` and supports manual runs. Set the repository's Pages source to GitHub Actions for the first deployment.
