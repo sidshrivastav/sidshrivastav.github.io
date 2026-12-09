@@ -12,6 +12,9 @@
   --shadow: 6px 6px 0 var(--hl-low);
   --shadow-btn: 4px 4px 0 var(--hl-med);
   --pine-light: #5ba3c0;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Base */
@@ -20,19 +23,22 @@
   color-scheme: dark;
   background: var(--base) radial-gradient(var(--dot) 1.6px, transparent 1.7px) 0 0 / 24px 24px;
   color: var(--text);
-  font: 400 17px/1.55 "Shantell Sans", system-ui, sans-serif;
+  font: 400 17px/1.55 var(--font-body);
 }
-body { position: relative; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+body { font-feature-settings: "ss01", "cv11"; position: relative; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 body::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: url('/assets/grain.svg'); opacity: .06; pointer-events: none;
 }
 .shell { width: min(calc(100% - 2.5rem), 62rem); margin-inline: auto; }
 main { flex: 1; padding-block: clamp(2.5rem, 7vw, 5.25rem); }
-h1, h2, h3, h4, .brand, .button, .post-link { font-weight: 700; letter-spacing: -.3px; }
+h1, h2, h3, h4, .brand, .button, .post-link { font-family: var(--font-display); }
+h1, .brand { font-weight: 700; }
+h2, h3, h4, .brand, .button, .post-link { letter-spacing: -.01em; }
+h2, h3, h4, .button, .post-link { font-weight: 600; }
 h1, h2, h3, h4 { line-height: 1.12; margin: 0 0 .55em; overflow-wrap: anywhere; }
-h1 { font-size: clamp(42px, 6.7vw, 64px); margin-bottom: .2em; }
-h2 { font-size: clamp(24px, 3.5vw, 30px); }
+h1 { font-size: clamp(42px, 6.7vw, 64px); letter-spacing: -.03em; margin-bottom: .2em; }
+h2 { font-size: clamp(22px, 3.5vw, 28px); }
 h3 { font-size: 1.3em; }
 p { margin: 0 0 1em; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -42,7 +48,9 @@ button, select { cursor: pointer; }
 img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--iris); outline-offset: 3px; }
-time, .meta, .tag { font-size: 15px; }
+time, .meta, .tag, .sort-field select, .footer-row > span, .tag-option, #no-tags { font-family: var(--font-mono); }
+time, .meta, .sort-field select, .footer-row > span, .tag-option, #no-tags { font-size: 14px; }
+.tag { font-size: 13px; }
 time, .lead, .meta, .site-footer { color: var(--subtle); }
 .lead { font-size: clamp(18px, 2.35vw, 21px); max-width: 68ch; }
 li::marker { color: var(--love); }
@@ -57,7 +65,7 @@ li::marker { color: var(--love); }
 .logo-dot { display: inline-block; background: var(--love); width: .35em; height: .35em; border-radius: 50%; margin-left: .22em; vertical-align: .09em; }
 .title-dot { color: var(--love); }
 #site-nav { display: flex; gap: .7rem 1.45rem; flex-wrap: wrap; }
-#site-nav a { text-decoration: none; position: relative; display: inline-flex; align-items: center; gap: .28em; }
+#site-nav a { font-size: 17px; font-weight: 500; text-decoration: none; position: relative; display: inline-flex; align-items: center; gap: .28em; }
 #site-nav a.current { color: var(--rose); }
 #site-nav a.current::after { content: ""; position: absolute; inset: auto 0 -5px; height: 3px; background: var(--rose); border-radius: 10px; }
 .button.menu-toggle { display: none; }
@@ -65,6 +73,7 @@ li::marker { color: var(--love); }
 .skip-link:focus { transform: none; }
 .icon { width: 1.05em; height: 1.05em; flex: none; }
 .button {
+  font-size: 17px;
   display: inline-flex; justify-content: center; align-items: center; gap: .4em;
   min-height: 44px; padding: .42rem .9rem;
   border: var(--stroke) solid var(--ink); border-radius: var(--radius-sm);
@@ -93,7 +102,7 @@ li::marker { color: var(--love); }
 .posts { list-style: none; padding: 0; margin: 0 0 1.25rem; }
 .post-row { display: grid; gap: .35rem; padding: .9rem 0; align-items: center; }
 .post-row:nth-child(n + 2 of :not([hidden])) { border-top: 2px dashed var(--hl-med); }
-.post-link { font-size: 20px; text-decoration: none; overflow-wrap: anywhere; }
+.post-link { font-size: 19px; text-decoration: none; overflow-wrap: anywhere; }
 .post-row:hover .post-link, .post-row:focus-within .post-link { color: var(--rose); }
 .empty { width: fit-content; max-width: 100%; padding: .7rem 1rem; color: var(--text); }
 
@@ -127,13 +136,13 @@ li::marker { color: var(--love); }
 .checkbox input:checked + .icon { visibility: visible; }
 .active-tags:not(:empty) { margin-bottom: .8rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.post-title { font-size: clamp(32px, 5.2vw, 46px); }
-.prose { font-size: 19px; line-height: 1.7; max-width: 68ch; overflow-wrap: anywhere; }
+.post-title { font-size: clamp(30px, 5.2vw, 44px); }
+.prose { font-size: 18px; line-height: 1.7; max-width: 68ch; overflow-wrap: anywhere; }
 .post-body, .related, .author { margin-top: 2rem; }
 .prose h2, .prose h3 { margin-top: 1.5em; }
 .prose blockquote { margin: 1.3rem 0; padding: .8rem 1rem; background: var(--overlay); border-left: 5px solid var(--iris); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--iris); }
 .prose blockquote > :last-child { margin-bottom: 0; }
-.prose code { font: .84em/1.6 "JetBrains Mono", ui-monospace, monospace; }
+.prose code, .prose pre { font: 15px/1.6 var(--font-mono); }
 .prose :not(pre) > code { background: var(--overlay); border-radius: 999px; padding: .12em .45em; }
 .prose pre { overflow-x: auto; background: var(--surface); border: var(--stroke) solid var(--hl-high); border-radius: var(--radius-sm); padding: 1rem; }
 .prose table { display: block; overflow-x: auto; }
@@ -160,6 +169,7 @@ li::marker { color: var(--love); }
   .project { grid-template-columns: minmax(130px, 25%) minmax(0, 1fr); padding: 1.1rem 4rem 1.1rem 1.1rem; }
 }
 @media (max-width: 640px) {
+  .header-row .brand { font-size: clamp(18px, 5.35vw, 1.3rem); }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; }
   .toolbar > .field { grid-column: 1 / -1; }
   .menu-toggle:not([hidden]) { display: inline-flex; }
@@ -171,6 +181,10 @@ li::marker { color: var(--love); }
   }
   .header-row:has(.menu-toggle[aria-expanded="true"]) #site-nav { display: flex; }
   .header-row #site-nav a { min-height: 28px; }
+}
+@media (max-width: 360px) {
+  .toolbar-action { font-size: 14px; }
+  .sort-field select { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
