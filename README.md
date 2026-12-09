@@ -28,4 +28,4 @@ Write the post below the front matter. Tags are the only grouping, and each tag 
 
 ## Add a Lab project
 
-Add an object to `src/data/lab.json` with `title`, `description`, `chips` (an array of short labels), and `url` (the external project link). The cards cycle through foam, gold, and iris in file order. The initial project links point to filtered GitHub repository listings and can be replaced with individual project URLs.
+Add an object to `src/data/lab.json` with `name`, `slug`, `tagline`, `description`, `repo`, `tech` (an array of labels), `status`, `accent`, `command`, and `highlights` (an array of strings). Use a unique slug, a GitHub repository URL, a status of `Live`, `Done`, or `WIP`, and an accent of `foam`, `gold`, or `iris`.

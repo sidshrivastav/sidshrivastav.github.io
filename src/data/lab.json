@@ -1,20 +1,50 @@
 [
   {
-    "title": "Movie Watchlist",
-    "description": "A simple app to track movies I want to watch.",
-    "chips": ["Movies", "Project"],
-    "url": "https://github.com/sidshrivastav?tab=repositories&q=movie"
+    "name": "catr",
+    "slug": "catr",
+    "tagline": "cat, rewritten in Rust",
+    "description": "A Rust implementation of the Unix cat command. It copies files and standard input to standard output in the order you pass them.",
+    "repo": "https://github.com/sidshrivastav/catr",
+    "tech": ["Rust", "CLI"],
+    "status": "Done",
+    "accent": "foam",
+    "command": "$ printf 'from stdin\\n' | catr first.txt - second.txt",
+    "highlights": [
+      "Pass - to read stdin at that position",
+      "Copy logic works with any reader/writer, so it's easy to test",
+      "Checked with cargo fmt, clippy and tests"
+    ]
   },
   {
-    "title": "Reading Tracker",
-    "description": "A small tool to log and visualize my reading habits.",
-    "chips": ["Books", "Project"],
-    "url": "https://github.com/sidshrivastav?tab=repositories&q=reading"
+    "name": "FolderMerge",
+    "slug": "foldermerge",
+    "tagline": "Merge one folder into another, safely",
+    "description": "A Linux CLI that merges an incoming folder into a destination. It adds missing files and directories, keeps files that only exist in the destination, and asks before replacing anything that changed.",
+    "repo": "https://github.com/sidshrivastav/foldermerge",
+    "tech": ["Rust", "CLI", "Linux"],
+    "status": "Live",
+    "accent": "gold",
+    "command": "$ foldermerge \"./my project\" \"./incoming update\" --dry-run",
+    "highlights": [
+      "--dry-run previews every addition and conflict",
+      "Compares by size and contents, skips identical files",
+      "Parallel comparison with --threads, writes stay sequential"
+    ]
   },
   {
-    "title": "TIL Collection",
-    "description": "A curated list of short \"Today I Learned\" notes.",
-    "chips": ["TILs", "Collection"],
-    "url": "https://github.com/sidshrivastav?tab=repositories&q=til"
+    "name": "RootLens",
+    "slug": "rootlens",
+    "tagline": "Discovering the root cause of production issues",
+    "description": "Local semantic search over Markdown docs. It chunks and embeds documents with a Hugging Face model and ranks the matching excerpts. An optional rag command sends the best excerpts and your question to DeepSeek for an answer.",
+    "repo": "https://github.com/sidshrivastav/RootLens",
+    "tech": ["Python", "Embeddings", "RAG"],
+    "status": "WIP",
+    "accent": "iris",
+    "command": "$ uv run rootlens search \"why did the deploy fail?\"",
+    "highlights": [
+      "Runs locally over a folder of Markdown files",
+      "Similarity-ranked excerpts with sources",
+      "Optional RAG answers via DeepSeek"
+    ]
   }
 ]
