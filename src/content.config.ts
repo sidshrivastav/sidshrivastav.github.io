@@ -17,6 +17,8 @@ const posts = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
+    toc: z.boolean().default(false),
     date: z.coerce.date().optional(),
     tags: z.array(z.string().trim().min(1).refine((tag) => !tag.includes(','))).default([]),
     excerpt: z.string().optional(),

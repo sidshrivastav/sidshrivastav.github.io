@@ -93,7 +93,7 @@ li::marker { color: var(--love); }
 .tag[data-tag="tils"] { --tag-color: var(--foam); }
 .tag[data-tag="programming"] { --tag-color: var(--pine-light); }
 .tag[data-tag="movies"] { --tag-color: var(--love); }
-.tag[data-tag="tv shows"], .tag[data-tag="ideas"] { --tag-color: var(--iris); }
+.tag[data-tag="tv shows"], .tag[data-tag="ideas"], .tag[data-tag="ai"] { --tag-color: var(--iris); }
 .tag[data-tag="books"], .tag[data-tag="lists"] { --tag-color: var(--gold); }
 .tag[data-tag="notes"] { --tag-color: var(--rose); }
 .tag.active { color: var(--base); background: var(--tag-color); min-height: 28px; }
@@ -137,6 +137,18 @@ li::marker { color: var(--love); }
 .active-tags:not(:empty) { margin-bottom: .8rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .post-title { font-size: clamp(30px, 5.2vw, 44px); }
+.post-subtitle { font: 400 20px/1.55 var(--font-body); color: var(--subtle); }
+.post-toc { margin-top: 2rem; padding: .8rem 1rem; overflow-wrap: anywhere; }
+.post-toc summary { font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+.post-toc ul { list-style: none; padding: 0; margin: .55rem 0 0; }
+.post-toc li + li { margin-top: .3em; }
+.post-toc a { text-decoration: none; }
+.post-toc a[aria-current="location"] { color: var(--rose); }
+.toc-subsection { padding-left: 1rem; font-size: 14px; }
+.post-reading--with-toc .post-body :is(h2, h3) { scroll-margin-top: 1rem; }
+.heading-anchor { margin-left: .3em; color: var(--subtle); text-decoration: none; opacity: 0; }
+.heading-anchor::before { content: "#"; }
+:is(h2, h3):hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 .prose { font-size: 18px; line-height: 1.7; max-width: 68ch; overflow-wrap: anywhere; }
 .post-body, .related, .author { margin-top: 2rem; }
 .prose h2, .prose h3 { margin-top: 1.5em; }
@@ -167,6 +179,11 @@ li::marker { color: var(--love); }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; }
   .filter-panel { inset-inline: auto 0; width: min(21rem, 100%); }
   .project { grid-template-columns: minmax(130px, 25%) minmax(0, 1fr); padding: 1.1rem 4rem 1.1rem 1.1rem; }
+}
+@media (min-width: 1200px) {
+  .post-reading--with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; }
+  .post-reading--with-toc .post-body { grid-column: 1; grid-row: 1; min-width: 0; }
+  .post-toc { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
 }
 @media (max-width: 640px) {
   .header-row .brand { font-size: clamp(18px, 5.35vw, 1.3rem); }

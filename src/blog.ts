@@ -8,7 +8,7 @@ export function postInfo({ id, data }: CollectionEntry<'posts'>) {
     url: `/blog/${id}/`,
     date: data.date.toISOString().slice(0, 10),
     tags: [...new Set(data.tags)],
-    excerpt: data.excerpt,
+    excerpt: data.subtitle ?? data.excerpt,
   };
 }
 
