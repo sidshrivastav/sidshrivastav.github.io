@@ -90,7 +90,6 @@ li::marker { color: var(--love); }
 .tag.active { color: var(--base); background: var(--tag-color); min-height: 28px; }
 .tag.active:hover { text-decoration: underline; }
 .panel { background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); }
-.avatar { display: block; border: var(--stroke) solid var(--ink); border-radius: 50%; background: var(--overlay); aspect-ratio: 1; object-fit: cover; box-shadow: var(--shadow); }
 .posts { list-style: none; padding: 0; margin: 0 0 1.25rem; }
 .post-row { display: grid; gap: .35rem; padding: .9rem 0; align-items: center; }
 .post-row:nth-child(n + 2 of :not([hidden])) { border-top: 2px dashed var(--hl-med); }
@@ -99,7 +98,7 @@ li::marker { color: var(--love); }
 .empty { width: fit-content; max-width: 100%; padding: .7rem 1rem; color: var(--text); }
 
 /* Pages */
-.hero { display: grid; gap: 1.5rem 2.3rem; align-items: center; padding-block: .5rem 2.75rem; border-bottom: var(--stroke) solid var(--ink); }
+.hero { padding-block: .5rem 2.75rem; border-bottom: var(--stroke) solid var(--ink); }
 .hero h1 { font-size: clamp(38px, 6vw, 56px); }
 .hero h1 span { color: var(--rose); }
 .hero .lead { margin-bottom: 1.15rem; }
@@ -138,8 +137,7 @@ li::marker { color: var(--love); }
 .prose :not(pre) > code { background: var(--overlay); border-radius: 999px; padding: .12em .45em; }
 .prose pre { overflow-x: auto; background: var(--surface); border: var(--stroke) solid var(--hl-high); border-radius: var(--radius-sm); padding: 1rem; }
 .prose table { display: block; overflow-x: auto; }
-.author { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; }
-.author .avatar { flex: none; }
+.author { padding: 1rem; }
 .author h2 { margin-bottom: .2em; }
 .author p { margin-bottom: .4em; }
 .project-list { display: grid; gap: 1.2rem; margin-top: 1.9rem; }
@@ -153,10 +151,8 @@ li::marker { color: var(--love); }
 .project p { color: var(--subtle); margin-bottom: .65rem; }
 .project .tag { --tag-color: var(--accent); }
 .project-link { position: absolute; top: .65rem; right: .65rem; width: 44px; padding: 0; border-radius: 50%; background: var(--surface); }
-.about-avatar { margin: 1.3rem 0; }
 
 @media (min-width: 641px) {
-  .hero { grid-template-columns: 200px 1fr; }
   .post-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; }
   .post-row time { text-align: right; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; }

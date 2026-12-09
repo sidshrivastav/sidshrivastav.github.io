@@ -1,7 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Site from '../../layouts/Site.astro';
-import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
 import { allPosts, dateFormat, postInfo } from '../../blog';
 
@@ -42,7 +41,6 @@ const related = (await allPosts())
       </section>
     )}
     <aside class="author panel" aria-labelledby="author-name">
-      <Avatar size={58} />
       <div>
         <h2 id="author-name">Siddhant</h2>
         <p>Writes about books, movies, programming, and things I'm learning.</p>

@@ -1,6 +1,5 @@
 ---
 import Site from '../layouts/Site.astro';
-import Avatar from '../components/Avatar.astro';
 import Icon from '../components/Icon.astro';
 import PostRows from '../components/PostRows.astro';
 import { allPosts } from '../blog';
@@ -9,7 +8,6 @@ const posts = (await allPosts()).slice(0, 5);
 ---
 <Site>
   <section class="hero" aria-label="Introduction">
-    <Avatar />
     <div>
       <h1>Hi, I'm <span>Siddhant</span>.</h1>
       <p class="lead">Personal writing and technical notes.</p>

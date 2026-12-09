@@ -38,7 +38,7 @@ const active = (href: string) => href === '/' ? Astro.url.pathname === href : As
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-row">
-        <a class="brand" href="/">Siddhant.dev<span class="logo-dot" aria-hidden="true"></span></a>
+        <a class="brand" href="/">{name}<span class="logo-dot" aria-hidden="true"></span></a>
         <button class="button menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false" hidden><Icon name="menu" /></button>
         <nav id="site-nav" aria-label="Main navigation">
           {links.map(([label, href]) => <a href={href} class:list={{ current: active(href) }} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
@@ -49,7 +49,7 @@ const active = (href: string) => href === '/' ? Astro.url.pathname === href : As
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-row">
-        <a class="brand" href="/">Siddhant.dev</a>
+        <a class="brand" href="/">{name}</a>
         <span>© {new Date().getUTCFullYear()} Siddhant. All rights reserved.</span>
       </div>
     </footer>
