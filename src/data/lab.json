@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Movie Watchlist",
+    "description": "A simple app to track movies I want to watch.",
+    "chips": ["Movies", "Project"],
+    "url": "https://github.com/sidshrivastav?tab=repositories&q=movie"
+  },
+  {
+    "title": "Reading Tracker",
+    "description": "A small tool to log and visualize my reading habits.",
+    "chips": ["Books", "Project"],
+    "url": "https://github.com/sidshrivastav?tab=repositories&q=reading"
+  },
+  {
+    "title": "TIL Collection",
+    "description": "A curated list of short \"Today I Learned\" notes.",
+    "chips": ["TILs", "Collection"],
+    "url": "https://github.com/sidshrivastav?tab=repositories&q=til"
+  }
+]

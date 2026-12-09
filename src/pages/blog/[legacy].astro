@@ -1,0 +1,16 @@
+---
+export function getStaticPaths() {
+  return ['personal', 'technical'].map((legacy) => ({ params: { legacy } }));
+}
+const canonical = new URL('/blog/', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/blog/" />
+    <link rel="canonical" href={canonical} />
+    <title>Blog · Siddhant Shrivastav</title>
+  </head>
+  <body><p><a href="/blog/">Continue to the blog</a></p></body>
+</html>

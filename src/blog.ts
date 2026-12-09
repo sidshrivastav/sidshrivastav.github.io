@@ -1,10 +1,17 @@
-export const categories = {
-  personal: { title: 'Personal', description: 'Reflections and notes from everyday life.' },
-  technical: { title: 'Technical', description: 'Programming notes and lessons from building software.' },
-};
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Category = keyof typeof categories;
+export const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
-export function categoryUrl(category: Category) {
-  return `/blog/${category}/`;
+export function postInfo({ id, data }: CollectionEntry<'posts'>) {
+  return {
+    title: data.title,
+    url: `/blog/${id}/`,
+    date: data.date.toISOString().slice(0, 10),
+    tags: [...new Set(data.tags)],
+    excerpt: data.excerpt,
+  };
+}
+
+export async function allPosts() {
+  return (await getCollection('posts')).map(postInfo).sort((a, b) => b.date.localeCompare(a.date));
 }

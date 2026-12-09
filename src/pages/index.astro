@@ -1,16 +1,28 @@
 ---
 import Site from '../layouts/Site.astro';
-import { categories } from '../blog';
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import PostRows from '../components/PostRows.astro';
+import { allPosts } from '../blog';
+
+const posts = (await allPosts()).slice(0, 5);
 ---
 <Site>
-  <h1>Siddhant Shrivastav</h1>
-  <p class="lead">Personal writing and technical notes.</p>
-  <div class="sections">
-    {Object.entries(categories).map(([category, { title, description }]) => (
-      <section>
-        <h2><a href={`/blog/${category}/`}>{title} blog</a></h2>
-        <p>{description}</p>
-      </section>
-    ))}
-  </div>
+  <section class="hero" aria-label="Introduction">
+    <Avatar />
+    <div>
+      <h1>Hi, I'm <span>Siddhant</span>.</h1>
+      <p class="lead">Personal writing and technical notes.</p>
+      <div class="button-row">
+        <a class="button primary" href="/blog/">Blog <span aria-hidden="true">→</span></a>
+        <a class="button" href="/lab/">Lab <span aria-hidden="true">→</span></a>
+        <a class="button" href="https://github.com/sidshrivastav" target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" /></a>
+      </div>
+    </div>
+  </section>
+  <section class="recent" aria-labelledby="recent-writing">
+    <h2 id="recent-writing">Recent writing</h2>
+    {posts.length ? <PostRows posts={posts} /> : <p class="panel empty">No posts yet.</p>}
+    <a href="/blog/">View all posts <span aria-hidden="true">→</span></a>
+  </section>
 </Site>

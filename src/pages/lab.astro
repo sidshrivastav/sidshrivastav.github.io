@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import projects from '../data/lab.json';
+
+const description = "A collection of small projects, experiments, and things I'm playing with.";
+---
+<Site title="Lab" description={description}>
+  <h1>Lab<span class="title-dot" aria-hidden="true">.</span></h1>
+  <p class="lead">{description}</p>
+  <div class="project-list">
+    {projects.map(({ title, description, chips, url }) => (
+      <article class="project panel">
+        <div class="project-thumb"><Icon name="image" /></div>
+        <div>
+          <h2>{title}</h2>
+          <p>{description}</p>
+          <div class="tag-list">{chips.map((chip) => <span class="tag">{chip}</span>)}</div>
+        </div>
+        <a class="button project-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} project link`}><Icon name="external" /></a>
+      </article>
+    ))}
+  </div>
+</Site>

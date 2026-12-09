@@ -1,0 +1,57 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Avatar from '../../components/Avatar.astro';
+import Icon from '../../components/Icon.astro';
+import { allPosts, dateFormat, postInfo } from '../../blog';
+
+export async function getStaticPaths() {
+  const reserved = new Set(['personal', 'technical']);
+  return (await getCollection('posts')).map((post) => {
+    if (reserved.has(post.id)) throw new Error(`The post slug "${post.id}" is reserved for a legacy redirect.`);
+    return { params: { slug: post.id }, props: { post } };
+  });
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'posts'> };
+const { title, excerpt, date, tags, url } = postInfo(post);
+const { Content } = await render(post);
+const words = (post.body ?? '').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+const minutes = Math.max(1, Math.ceil(words / 200));
+const related = (await allPosts())
+  .filter((other) => other.url !== url && other.tags.some((tag) => tags.includes(tag)))
+  .slice(0, 2);
+---
+<Site title={title} description={excerpt} type="article">
+  <article>
+    <header>
+      <h1 class="post-title">{title}</h1>
+      <div class="meta">
+        <time datetime={date}>{dateFormat.format(new Date(date))}</time>
+        <span aria-hidden="true">·</span><span>{minutes} min read</span>
+        {tags.length > 0 && <><span aria-hidden="true">·</span><div class="tag-list">
+          {tags.map((tag) => <span class="tag" data-tag={tag.toLowerCase()}>{tag}</span>)}
+        </div></>}
+      </div>
+    </header>
+    <div class="prose post-body"><Content /></div>
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Related posts</h2>
+        <ul>{related.map((other) => <li><a href={other.url}>{other.title}</a></li>)}</ul>
+      </section>
+    )}
+    <aside class="author panel" aria-labelledby="author-name">
+      <Avatar size={58} />
+      <div>
+        <h2 id="author-name">Siddhant</h2>
+        <p>Writes about books, movies, programming, and things I'm learning.</p>
+        <div class="button-row">
+          <a href="https://github.com/sidshrivastav" target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" /></a>
+          <span aria-hidden="true">|</span>
+          <a href="/blog/">Blog <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </aside>
+  </article>
+</Site>

@@ -1,0 +1,7 @@
+---
+import { existsSync } from 'node:fs';
+
+const { size = 200 } = Astro.props;
+const src = existsSync('public/assets/avatar.png') ? '/assets/avatar.png' : '/assets/avatar.svg';
+---
+<img class="avatar" src={src} width={size} height={size} alt="Siddhant's avatar" />

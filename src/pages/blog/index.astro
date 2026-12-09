@@ -1,15 +1,54 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { categories } from '../../blog';
+import Icon from '../../components/Icon.astro';
+import PostRows from '../../components/PostRows.astro';
+import { allPosts } from '../../blog';
+
+const posts = await allPosts();
+const tags = [...new Set(posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b));
+const description = "Notes, thoughts, and things I'm learning about.";
 ---
-<Site title="Blog">
-  <h1>Blog</h1>
-  <div class="sections">
-    {Object.entries(categories).map(([category, { title, description }]) => (
-      <section>
-        <h2><a href={`/blog/${category}/`}>{title} blog</a></h2>
-        <p>{description}</p>
-      </section>
-    ))}
+<Site title="Blog" description={description}>
+  <h1>Blog<span aria-hidden="true" class="title-dot">.</span></h1>
+  <p class="lead">{description}</p>
+  <div class="toolbar" id="post-toolbar" hidden>
+    <label class="field">
+      <span class="visually-hidden">Search posts</span><Icon name="search" />
+      <input type="search" id="post-search" placeholder="Search posts…" />
+    </label>
+    <button type="button" id="filter-toggle" class="button primary toolbar-action" aria-expanded="false" aria-controls="tag-filter">Filter tags <Icon name="chevron" /></button>
+    <label class="sort-field">
+      <span class="visually-hidden">Sort posts</span>
+      <select id="post-sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select><Icon name="chevron" />
+    </label>
+    <form id="tag-filter" class="filter-panel panel" aria-label="Filter tags" hidden>
+      <label class="field">
+        <span class="visually-hidden">Search tags</span><Icon name="search" />
+        <input id="tag-search" type="search" placeholder="Search tags…" />
+      </label>
+      <fieldset class="tag-options">
+        <legend class="visually-hidden">Tags</legend>
+        {tags.map((tag) => (
+          <label class="tag-option">
+            <span class="checkbox"><input type="checkbox" name="tag" value={tag} /><Icon name="check" /></span>
+            {tag}
+          </label>
+        ))}
+        <p id="no-tags" hidden>No matching tags.</p>
+      </fieldset>
+      <div class="button-row">
+        <button class="button primary" type="submit">Apply</button>
+        <button class="button" id="clear-tags" type="button">Clear</button>
+      </div>
+    </form>
   </div>
+  <div class="tag-list active-tags" id="active-tags" role="group" aria-label="Active filters" hidden></div>
+  <p id="post-status" class="visually-hidden" role="status"></p>
+  <PostRows posts={posts} />
+  <p id="empty-posts" class="panel empty" hidden={posts.length > 0}>Nothing here yet — try clearing filters.</p>
+  <script is:inline type="application/json" id="post-index" set:html={JSON.stringify(posts).replace(/</g, '\\u003c')} />
 </Site>
+<script>
+  import { initBlog } from '../../scripts/blog-filter';
+  initBlog();
+</script>

@@ -1,0 +1,16 @@
+---
+import { dateFormat, type postInfo } from '../blog';
+
+const { posts } = Astro.props as { posts: ReturnType<typeof postInfo>[] };
+---
+<ul class="posts" id="post-list">
+  {posts.map(({ title, url, date, tags }) => (
+    <li class="post-row" data-url={url}>
+      <a class="post-link" href={url}>{title}</a>
+      <div class="tag-list">
+        {tags.map((tag) => <span class="tag" data-tag={tag.toLowerCase()}>{tag}</span>)}
+      </div>
+      <time datetime={date}>{dateFormat.format(new Date(date))}</time>
+    </li>
+  ))}
+</ul>

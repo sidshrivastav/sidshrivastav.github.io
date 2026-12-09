@@ -1,83 +1,79 @@
 ---
+import Icon from '../components/Icon.astro';
+import '../styles/site.css';
+
 interface Props {
   title?: string;
   description?: string;
+  type?: 'website' | 'article';
 }
 
 const name = 'Siddhant Shrivastav';
-const { title, description = 'Personal writing and technical notes by Siddhant Shrivastav.' } = Astro.props;
-const currentPath = Astro.url.pathname;
+const { title, description = 'Personal writing and technical notes by Siddhant Shrivastav.', type = 'website' } = Astro.props;
+const pageTitle = title ? `${title} · ${name}` : name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [['Home', '/'], ['Blog', '/blog/'], ['Lab', '/lab/'], ['About', '/about/']];
+const active = (href: string) => href === '/' ? Astro.url.pathname === href : Astro.url.pathname.startsWith(href);
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title ? `${title} · ${name}` : name}</title>
+    <meta name="theme-color" content="#191724" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" />
+    {type === 'article' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap" />}
+    <title>{pageTitle}</title>
   </head>
   <body>
-    <header>
-      <a class="brand" href="/">{name}</a>
-      <nav aria-label="Main navigation">
-        <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
-        <a href="/blog/" aria-current={currentPath === '/blog/' ? 'page' : undefined}>Blog</a>
-      </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/">Siddhant.dev<span class="logo-dot" aria-hidden="true"></span></a>
+        <button class="button menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false" hidden><Icon name="menu" /></button>
+        <nav id="site-nav" aria-label="Main navigation">
+          {links.map(([label, href]) => <a href={href} class:list={{ current: active(href) }} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+          <a href="https://github.com/sidshrivastav" target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" /></a>
+        </nav>
+      </div>
     </header>
-    <main id="main">
-      <slot />
-    </main>
+    <main id="main" class="shell" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <a class="brand" href="/">Siddhant.dev</a>
+        <span>© {new Date().getUTCFullYear()} Siddhant. All rights reserved.</span>
+      </div>
+    </footer>
   </body>
 </html>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-nav');
 
-<style is:global>
-  :root {
-    color-scheme: light;
-    background: #f8f6ef;
-    color: #252b25;
-    font-family: system-ui, sans-serif;
-    line-height: 1.65;
+  if (toggle && nav) {
+    toggle.hidden = false;
+    function setOpen(open: boolean) {
+      toggle!.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') === 'false'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true' && toggle.offsetWidth) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
   }
-
-  body { margin: 0 auto; max-width: 48rem; padding: 0 1.25rem; }
-
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    padding: 1.4rem 0;
-    border-bottom: 1px solid #d0d4c8;
-  }
-
-  nav { display: flex; gap: 1.25rem; }
-  a { color: #285641; text-underline-offset: 0.2em; }
-  a:hover { color: #173927; }
-  a[aria-current="page"], .brand { font-weight: 700; }
-  .brand { color: inherit; text-decoration: none; }
-
-  main { padding: clamp(2rem, 8vw, 5rem) 0 4rem; }
-  h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -0.035em; margin: 0.25em 0; }
-  h2 { font-size: 1.65rem; }
-  main p { max-width: 65ch; }
-  .lead { font-size: 1.15rem; }
-
-  .sections {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1.25rem;
-    margin-top: 2.5rem;
-  }
-
-  .sections section { border-top: 1px solid #aeb8a9; }
-  .sections h2 { margin-bottom: 0.5rem; }
-  .sections p { margin-top: 0; }
-  .posts { list-style: none; padding: 0; }
-  .posts li { border-top: 1px solid #d0d4c8; margin-top: 1.25rem; }
-  .posts h2 { margin-bottom: 0.4rem; }
-  time { color: #535e54; font-size: 0.9rem; }
-  pre { overflow-x: auto; padding: 1rem; }
-  img { max-width: 100%; height: auto; }
-</style>
+</script>
