@@ -6,7 +6,7 @@
   --pine:#31748f; --foam:#9ccfd8; --iris:#c4a7e7;
   --hl-low:#21202e; --hl-med:#403d52; --hl-high:#524f67;
   --ink: var(--text);
-  --dot: rgba(144,140,170,.28);
+  --dot: rgba(144,140,170,.2);
   --radius-sm:12px; --radius:16px; --radius-lg:22px;
   --stroke:2.5px;
   --shadow: 6px 6px 0 var(--hl-low);
@@ -31,7 +31,15 @@ body::before {
   background: url('/assets/grain.svg'); opacity: .06; pointer-events: none;
 }
 .shell { width: min(calc(100% - 2.5rem), 62rem); margin-inline: auto; }
-main { flex: 1; padding-block: clamp(2.5rem, 7vw, 5.25rem); }
+main.shell {
+  flex: 0 0 auto;
+  background: var(--surface);
+  border: var(--stroke) solid var(--hl-high);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+}
 h1, h2, h3, h4, .brand, .button, .post-link { font-family: var(--font-display); }
 h1, .brand { font-weight: 700; }
 h2, h3, h4, .brand, .button, .post-link { letter-spacing: -.01em; }
@@ -58,7 +66,7 @@ li::marker { color: var(--love); }
 /* Shared components */
 .site-header, .site-footer { background: var(--surface); }
 .site-header { border-bottom: var(--stroke) solid var(--ink); }
-.site-footer { border-top: var(--stroke) solid var(--ink); font-size: 15px; }
+.site-footer { margin-top: auto; border-top: var(--stroke) solid var(--ink); font-size: 15px; }
 .header-row, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: .65rem 1.25rem; padding-block: 1rem; flex-wrap: wrap; }
 .header-row { position: relative; }
 .brand { color: var(--text); font-size: 1.3rem; text-decoration: none; white-space: nowrap; }
@@ -203,6 +211,9 @@ li::marker { color: var(--love); }
 .project-status[data-status="done"] { --tag-color: var(--pine-light); }
 .project-status[data-status="wip"] { --tag-color: var(--love); }
 .project-link { position: absolute; top: .65rem; right: .65rem; width: 44px; padding: 0; border-radius: 50%; background: var(--surface); }
+main .panel, main .project-link, main .prose pre { background: var(--base); }
+/* Shiki writes the code background as an inline style. */
+main .prose pre.astro-code { background-color: var(--base) !important; }
 
 @media (min-width: 641px) {
   .hero { grid-template-columns: 200px 1fr; }
@@ -222,6 +233,13 @@ li::marker { color: var(--love); }
   .post-toc { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
 }
 @media (max-width: 640px) {
+  main.shell {
+    width: calc(100% - 1.25rem);
+    padding: 1.25rem 1.1rem;
+    border-radius: var(--radius);
+    box-shadow: none;
+    margin-block: 1rem;
+  }
   .project .terminal-bar { min-height: 3.15rem; }
   .project .project-link { top: 1.3rem; right: 1.3rem; }
   .header-row .brand { font-size: clamp(18px, 5.35vw, 1.3rem); }
