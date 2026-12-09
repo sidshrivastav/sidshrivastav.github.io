@@ -107,7 +107,8 @@ li::marker { color: var(--love); }
 .empty { width: fit-content; max-width: 100%; padding: .7rem 1rem; color: var(--text); }
 
 /* Pages */
-.hero { padding-block: .5rem 2.75rem; border-bottom: var(--stroke) solid var(--ink); }
+.hero { display: grid; gap: 1.5rem 2.3rem; align-items: center; padding-block: .5rem 2.75rem; border-bottom: var(--stroke) solid var(--ink); }
+.hero-portrait { display: block; border: var(--stroke) solid var(--ink); border-radius: 50%; box-shadow: var(--shadow); }
 .hero h1 { font-size: clamp(38px, 6vw, 56px); }
 .hero h1 span { color: var(--rose); }
 .hero .lead { margin-bottom: 1.15rem; }
@@ -174,6 +175,7 @@ li::marker { color: var(--love); }
 .project-link { position: absolute; top: .65rem; right: .65rem; width: 44px; padding: 0; border-radius: 50%; background: var(--surface); }
 
 @media (min-width: 641px) {
+  .hero { grid-template-columns: 200px 1fr; }
   .post-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; }
   .post-row time { text-align: right; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; }
