@@ -18,28 +18,27 @@ function commandTokens(command: string) {
   <p class="lead">{description}</p>
   <div class="project-list">
     {projects.map(({ name, slug, tagline, description, repo, tech, status, accent, command, highlights }) => (
-      <article class="project panel" id={slug} data-accent={accent} aria-labelledby={`${slug}-name`}>
-        <div class="project-terminal">
-          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <pre><code>{commandTokens(command).map(({ text, type }) => type ? <span data-token={type}>{text}</span> : text)}<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
-        </div>
-        <div class="project-copy">
-          <h2 id={`${slug}-name`}>{name}</h2>
-          <p class="project-tagline">{tagline}</p>
-          <p class="project-description">{description}</p>
-          <details class="project-highlights" open>
-            <summary>What it does</summary>
-            <ul>{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
-          </details>
-        </div>
-        <div class="project-footer">
-          <div class="tag-list">
-            {tech.map((label) => <span class="tag" data-tag={label.toLowerCase()}>{label}</span>)}
+      <article class="project" id={slug} data-accent={accent} aria-labelledby={`${slug}-name`}>
+        <header class="project-header">
+          <div class="project-heading">
+            <h2 id={`${slug}-name`}>{name}</h2>
             <span class="tag project-status" data-status={status.toLowerCase()}>{status}</span>
           </div>
           <a class="button" href={repo} target="_blank" rel="noopener" aria-label={`View ${name} on GitHub`}>GitHub <Icon name="external" /></a>
+        </header>
+        <p class="project-tagline">{tagline}</p>
+        <p class="project-description">{description}</p>
+        <div class="project-terminal">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <pre tabindex="0" aria-label={`${name} example command`}><code>{commandTokens(command).map(({ text, type }) => type ? <span data-token={type}>{text}</span> : text)}<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
         </div>
-        <a class="button project-link" href={repo} target="_blank" rel="noopener" aria-label={`Open ${name} repository`}><Icon name="external" /></a>
+        <details class="project-highlights" open>
+          <summary>What it does</summary>
+          <ul>{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+        </details>
+        <div class="tag-list">
+          {tech.map((label) => <span class="tag" data-tag={label.toLowerCase()}>{label}</span>)}
+        </div>
       </article>
     ))}
   </div>
